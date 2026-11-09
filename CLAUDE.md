@@ -1,5 +1,7 @@
 # LabVIEW Car Dashboard: project guide for Claude Code
 
+LabVIEW version: **2020**.
+
 ## Goal
 A car instrument cluster in LabVIEW: a dark panel, chrome-ringed black gauges (speed 0–260 km/h,
 RPM 0–8 ×1000 with a red zone from 6), fuel and coolant-temperature half gauges, blinker arrows,
