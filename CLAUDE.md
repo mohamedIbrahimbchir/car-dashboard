@@ -34,7 +34,8 @@ blink_phase (bool), warnings (cluster: low_fuel, overheat, overspeed).
 - **Wait**: Event structure.
   - Value Change: Ignition, Gear, Blinker, Acc, Brake → write into the cluster, go to Wait.
   - Timeout **100 ms** → go to Update.
-  - Exit button / Panel Close? → go to Exit.
+  - Exit button (Value Change) + Panel Close (notify) in one event case → go to Exit.
+    (Panel Close? is a filter event and cannot share a case with Value Change.)
 - **Update**: `Physics.vi`, `Blinker.vi`, `Warnings.vi`, then `UI Update.vi` (writes the
   indicators), then go to Wait.
 - **Exit**: save odo to ini, stop.
