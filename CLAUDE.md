@@ -45,7 +45,7 @@ blink_phase (bool), warnings (cluster: low_fuel, overheat, overspeed).
 |---|---|
 | `Physics.vi` | speed, rpm, fuel, temp, odo (formulas below) |
 | `Blinker.vi` | `blink_phase = (i mod 10) < 5`; left LED = blinker<0 AND phase AND ignition; right LED = blinker>0 AND phase AND ignition |
-| `Warnings.vi` | low_fuel: fuel < 5 · overheat: temp > 110 · overspeed: speed > 130 |
+| `Warnings.vi` | low_fuel: fuel < 5 · overheat: temp > 105 · overspeed: speed > 130 |
 | `UI Update.vi` | takes control references (or is inlined) and writes every indicator |
 
 ## Physics (dt = 0.1 s per Update)
