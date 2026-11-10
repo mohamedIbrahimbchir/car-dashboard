@@ -68,19 +68,25 @@ blink_phase (bool), warnings (cluster: low_fuel, overheat, overspeed).
 - RPM gauge `tach_face.png` (520 px): range 0–8, same arc.
 - Fuel `fuel_face.png` / temp `temp_face.png` (300×200): arc −50°…+50°, pivot at (150, 160) px.
   Fuel 0–50 L, temp 40–130 °C.
-- Needles: orange-red RGB(255,70,20). Either colour the native needle, or import `needle_big.png` /
-  `needle_small.png` (pointing up, pivot = image centre).
+- Needles: orange-red RGB(255,70,20). Colour the native Silver needle (importing `needle_*.png` pivots wrongly).
 - Blinkers: Boolean customised with `blinker_*_off.png` (False) and `blinker_*_on.png` (True).
 - Centre display: big digital speed (white, 72 pt bold, transparent bg), gear box and odometer
   in cyan RGB(30,200,230) with dark text RGB(10,30,40).
 - Warning LEDs: amber (low fuel), red (overheat, overspeed), off = RGB(40,40,40).
 
-### Applying a face image to a LabVIEW gauge
-1. Right-click the gauge → Advanced → Customize. In the Control Editor, switch to Customize mode (wrench).
-2. Right-click the gauge face → Import Picture from File → choose the PNG.
-3. Hide the native scale: right-click → Scale → Style → no markers/labels (or colour them transparent with the Coloring tool).
-4. Set the scale range (Properties → Scale). Drag the arc end handles onto the 0 and max ticks of the image.
-5. Save as a `.ctl` (e.g. `Speedo.ctl`) and use it on the front panel.
+### Applying a face image to a LabVIEW gauge (verified in LabVIEW 2020)
+1. Place Silver → Numeric → Gauge, Change to Indicator, Properties → Scale: set the range.
+2. Right-click → Advanced → Customize…, click the wrench (customize mode).
+3. Right-click the dial face → Import from File… → choose the PNG. (No "Edit → Import Picture" in 2020.)
+4. Needle: keep the built-in Silver needle and recolour it orange-red with the Coloring tool.
+   Importing `needle_*.png` pivots at the wrong point; only try it if really needed.
+5. Hide the native scale: Scale → Style → the style with no ticks; untick Show Scale Labels
+   (may be under Visible Items). Drag the scale start/end points onto the 0 and max marks of the image.
+6. Wrench back to edit mode, set the dropdown to Type Def., save as `Speedo.ctl` etc., close the editor,
+   click Yes to replace the original.
+7. Test: Visible Items → Digital Display, type min/mid/max with the Operate tool, check the needle, hide it again.
+
+Panel background: drag the PNG from Explorer onto the panel, Reorder → Move to Back, Reorder → Lock.
 
 ## Workflow rules
 - Small steps: one subVI or one panel element at a time. After each step the user runs the VI,
