@@ -52,8 +52,10 @@ blink_phase (bool), warnings (cluster: low_fuel, overheat, overspeed).
 - Gear ratios `r = [3.5, 2.1, 1.4, 1.0, 0.8]` (Index Array with gear−1). **No case structure per gear.**
 - Engine on = ignition AND fuel > 0.
 - `vmax = 6200 / (r * 30)` (redline 7000 rpm, idle 800)
-- speed: acc → `+2` (clamped to vmax) · brake → `−4` · neither → `−0.3` · always ≥ 0.
-  In N (gear 0) or with the engine off, acc does not add speed.
+- speed: brake → `−4` (wins over acc) · acc → `+2` (clamped to vmax) · neither → `−0.3` · always ≥ 0.
+  In N (gear 0) or with the engine off, acc does not add speed (coasts at −0.3).
+- Implemented in `Physics.vi` with Index Array (ratio) + one Formula Node. Verified by hand (ignition, gear 1, acc, speed 10, fuel 50, temp 20 →
+  speed 12, rpm 2060, fuel 49.9897, temp 20.653, odo 0.00033).
 - rpm: engine off → 0 · N → `acc ? 4000 : 800` · else `800 + speed * r * 30`
 - fuel: `fuel −= rpm * 5e-6` (min 0)
 - temp: `target = engine_on ? 90 + (rpm − 3000)/200 : 20`; `temp += (target − temp) * 0.01`
@@ -85,3 +87,7 @@ blink_phase (bool), warnings (cluster: low_fuel, overheat, overspeed).
   confirms it works, and we commit.
 - Keep this file current: when the user changes the architecture, update the sections above.
 - Replies: short and direct. Give complete files, not templates.
+
+## Known issues
+- `tools/test_physics.ps1`: inputs not reaching the VI over ActiveX (`SetControlValue` has no effect,
+  outputs come back as defaults). Not pursued; subVIs are tested by hand in LabVIEW for now.
