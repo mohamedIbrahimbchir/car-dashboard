@@ -89,5 +89,5 @@ blink_phase (bool), warnings (cluster: low_fuel, overheat, overspeed).
 - Replies: short and direct. Give complete files, not templates.
 
 ## Known issues
-- `tools/test_physics.ps1`: inputs not reaching the VI over ActiveX (`SetControlValue` has no effect,
-  outputs come back as defaults). Not pursued; subVIs are tested by hand in LabVIEW for now.
+- `tools/test_physics.ps1`: known issue: inputs not reaching the VI over ActiveX.
+  Not pursued; subVIs are tested by hand in LabVIEW for now.
