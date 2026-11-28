@@ -1,0 +1,8 @@
+# LabVIEW files are binary
+*.vi     binary
+*.ctl    binary
+*.lvproj text eol=crlf linguist-language=LabVIEW
+*.png    binary
+
+# Helper scripts from the first design: not part of the LabVIEW project
+tools/** linguist-vendored

@@ -13,7 +13,7 @@ The whole simulation (speed, rpm, fuel, temperature, odometer) runs on **native 
 
 ## Run
 
-1. Open `Main.vi` in LabVIEW 2020 (64-bit) and press **Run** (Ctrl+R).
+1. Open `car-dashboard.lvproj` (or `Main.vi` directly) in LabVIEW 2020 (64-bit), open `Main.vi` and press **Run** (Ctrl+R).
 2. Switch **Ignition** on and choose a **Gear** (N, 1–5).
 3. Hold **Acc** to accelerate and **Brake** to slow down.
 4. Use **Blinker** (Left / Off / Right) for the turn signals.
@@ -168,6 +168,7 @@ A Modern Gauge sweeps about **315.2°**, while each printed dial uses a smaller 
 ## Repository layout
 
 ```
+car-dashboard.lvproj             LabVIEW project
 Main.vi                          state machine + front panel
 Physics.vi, Blinker.vi, Warnings.vi   subVIs
 Car State.ctl, States.ctl        typedefs
