@@ -175,5 +175,5 @@ Car State.ctl, States.ctl        typedefs
 assets/v12/                      V12 dashboard images (background, car, arrows, lights)
 screenshots/                     images used in this README
 dashboard.vi, Speedo.ctl, Tach.ctl,
-FuelGauge.ctl, TempGauge.ctl, tools/   first (older) design, kept for reference
+FuelGauge.ctl, TempGauge.ctl          first (older) design, kept for reference
 ```
